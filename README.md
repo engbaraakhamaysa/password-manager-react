@@ -1,70 +1,97 @@
-# Getting Started with Create React App
+# Password Manager — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React application for managing saved password records and user accounts. It connects to the dedicated Express and MongoDB backend through a REST API.
 
-## Available Scripts
+**Backend:** [password-manager-node](https://github.com/engbaraakhamaysa/password-manager-node)
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Registration and login.
+- Protected routes for signed-in users.
+- User password-record list, creation, editing, and deletion.
+- Profile and settings pages.
+- Role-specific navigation and administrative user-management screens.
+- API requests through centralized Axios configuration.
+- Authentication state, custom hooks, reusable components, and CSS styling.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+React, JavaScript, React Router, Axios, JWT, React Select, and Create React App.
 
-### `npm test`
+## Application Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+~~~mermaid
+flowchart LR
+    P[Pages and components] --> H[Custom hooks and auth context]
+    H --> S[API services]
+    S --> X[Axios client]
+    X --> B[Password Manager backend]
+~~~
 
-### `npm run build`
+The Axios interceptor attaches the saved bearer token to authenticated requests.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Getting Started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 1. Start the backend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Follow the [backend setup guide](https://github.com/engbaraakhamaysa/password-manager-node) first. The frontend currently expects the API at:
 
-### `npm run eject`
+~~~text
+http://localhost:5000/api
+~~~
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+If the backend uses another address, update the Axios base URL in `src/api/api.js`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 2. Install and run
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+~~~bash
+git clone https://github.com/engbaraakhamaysa/password-manager-react.git
+cd password-manager-react
+npm ci
+npm start
+~~~
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Open `http://localhost:3000` in your browser. Use demonstration accounts and sample password records only.
 
-## Learn More
+## Main Routes
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/login` | Login |
+| `/register` | Registration |
+| `/profile` | User profile |
+| `/settings` | Account settings |
+| `/user/passwords` | Password records |
+| `/user/passwords/add` | Create a record |
+| `/user/passwords/edit/:id` | Edit a record |
+| `/admin/users` | Admin user management |
+| `/admin/users/:id` | Admin user details |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Project Structure
 
-### Code Splitting
+~~~text
+src/
+├── api/
+├── components/
+├── constants/
+├── context/
+├── hooks/
+├── pages/
+├── services/
+├── styles/
+├── utils/
+└── App.js
+~~~
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Scripts
 
-### Analyzing the Bundle Size
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm test` | Start the React test runner |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Project Status
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This frontend demonstrates full-stack authentication, API integration, state management, and role-specific UI. The administrative screens exist, but the current frontend admin service uses `/users` while the backend exposes its administrative operations under `/api/admin/users`; that integration needs alignment. Treat the application as a portfolio project rather than a security-audited password manager.
